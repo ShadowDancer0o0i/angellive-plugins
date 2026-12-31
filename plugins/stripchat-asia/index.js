@@ -1,4 +1,4 @@
-// AngelLive Stripchat亚洲直播 插件 v1.0.0
+// AngelLive Stripchat亚洲直播 插件 v1.0.1
 // 由爱躯壳「Stripchat亚洲直播」v1.0.1 (.idjplugin) 移植：亚洲/中文/日文/韩文分类与亚洲过滤与原插件一致，详情/取流复用已实机验证的 Stripchat AngelLive 插件逻辑，
 // 宿主层换成 AngelLive 协议（Host.http.request / Host.raise / globalThis.LiveParsePlugin）。
 // 房间号约定：roomId = 主播 username（收藏/分享/详情都用它），streamName 每次取流现查。
@@ -581,8 +581,155 @@
     return rooms;
   }
 
-  function getDanmaku() {
-    Host.raise("UNSUPPORTED", "Stripchat 插件不支持弹幕");
+  // ───────────────────────── 弹幕（聊天转弹幕） ─────────────────────────
+  // Stripchat 聊天走 Centrifugo WebSocket：游客令牌取自
+  // /api/front/v3/config/initial-dynamic 的 initialDynamic.websocket {url, token}，
+  // 连接后订阅频道 newChatMessage@{modelId}，push 里的 message 即聊天消息。
+  // 宿主弹幕帧为 binary，JSON 以 UTF-8 字节发送（服务端接受并回文本帧）。
+
+  function utf8Encode(str) {
+    var bytes = [];
+    var encoded = unescape(encodeURIComponent(str));
+    for (var i = 0; i < encoded.length; i++) bytes.push(encoded.charCodeAt(i) & 0xff);
+    return bytes;
+  }
+  function utf8Decode(bytes) {
+    var binary = "";
+    var chunkSize = 0x2000;
+    for (var i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode.apply(null, bytes.slice(i, i + chunkSize));
+    }
+    try { return decodeURIComponent(escape(binary)); } catch (e) { return binary; }
+  }
+  function bytesToBase64(bytes) {
+    var binary = "";
+    var chunkSize = 0x2000;
+    for (var i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode.apply(null, bytes.slice(i, i + chunkSize));
+    }
+    return btoa(binary);
+  }
+  function base64ToBytes(b64) {
+    var binary = atob(b64);
+    var bytes = [];
+    for (var i = 0; i < binary.length; i++) bytes.push(binary.charCodeAt(i) & 0xff);
+    return bytes;
+  }
+  function jsonWrite(obj) {
+    return { kind: "binary", bytesBase64: bytesToBase64(utf8Encode(JSON.stringify(obj))) };
+  }
+
+  async function getDanmaku(payload) {
+    var username = requireUsername(payload);
+    var model = await locateModel(username);
+    if (!model || !model.id) {
+      Host.raise("NOT_FOUND", "没有找到主播 " + username + "（可能已下线）");
+    }
+    var cfg = await requestJson(BASE + "/api/front/v3/config/initial-dynamic", "弹幕连接信息");
+    var ws = (cfg.initialDynamic && cfg.initialDynamic.websocket) || cfg.websocket || {};
+    if (!ws.url || !ws.token) {
+      Host.raise("UPSTREAM", "没有拿到弹幕连接信息，请稍后重试");
+    }
+    return {
+      args: { roomId: username, modelId: String(model.id), token: ws.token },
+      headers: { "user-agent": USER_AGENT, origin: BASE },
+      transport: { kind: "websocket", url: ws.url, frameType: "binary" },
+      runtime: { driver: "plugin_js_v1" }
+    };
+  }
+
+  var danmakuSessions = {};
+
+  function createDanmakuSession(payload) {
+    var a = payload.args || {};
+    danmakuSessions[payload.connectionId] = {
+      roomId: String(a.roomId || payload.roomId || ""),
+      modelId: String(a.modelId || payload.modelId || ""),
+      token: String(a.token || payload.token || ""),
+      subscribed: false
+    };
+    return { ok: true };
+  }
+
+  function onDanmakuOpen(payload) {
+    var session = danmakuSessions[payload.connectionId];
+    if (!session || !session.token) return { ok: false };
+    return {
+      ok: true,
+      writes: [jsonWrite({ id: 1, connect: { token: session.token, name: "js" } })],
+      timer: { mode: "heartbeat", intervalMs: 25000 }
+    };
+  }
+
+  function onDanmakuTick() {
+    // Centrifugo 服务端 ping 为 {}，客户端回 {} 即 pong；定时发一次保活
+    return { writes: [jsonWrite({})] };
+  }
+
+  function chatToDanmaku(message) {
+    if (!message) return null;
+    var details = message.details || {};
+    var user = message.userData || {};
+    var nickname = text(user.username);
+    if (message.type === "text") {
+      var body = text(details.body).trim();
+      if (body === "") return null;
+      return { nickname: nickname, text: body, color: user.isModel ? 0xffd54f : 0xffffff };
+    }
+    if (message.type === "tip" || message.type === "private_tip") {
+      var amount = num(details.amount, 0);
+      var tipBody = text(details.body).trim();
+      var tipText = "打赏 " + amount + " tokens" + (tipBody ? "：" + tipBody : "");
+      return { nickname: details.isAnonymous ? "匿名" : nickname, text: tipText, color: 0xffc107 };
+    }
+    return null;
+  }
+
+  function onDanmakuFrame(payload) {
+    var raw = "";
+    if (payload.bytesBase64) {
+      try { raw = utf8Decode(base64ToBytes(payload.bytesBase64)); } catch (e) { return {}; }
+    } else if (payload.text) {
+      raw = text(payload.text);
+    } else {
+      return {};
+    }
+    var session = danmakuSessions[payload.connectionId];
+    var messages = [];
+    var writes = [];
+    // 一帧可能含多行 JSON
+    var lines = raw.split("\n");
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (line === "") continue;
+      var data = null;
+      try { data = JSON.parse(line); } catch (e) { continue; }
+      if (!data || typeof data !== "object") continue;
+      if (Object.keys(data).length === 0) {
+        writes.push(jsonWrite({}));
+        continue;
+      }
+      if (data.id === 1 && data.connect && session && !session.subscribed) {
+        session.subscribed = true;
+        writes.push(jsonWrite({
+          id: 2,
+          subscribe: { channel: "newChatMessage@" + session.modelId }
+        }));
+        continue;
+      }
+      var push = data.push;
+      if (push && push.pub && push.pub.data && push.pub.data.message) {
+        var item = chatToDanmaku(push.pub.data.message);
+        if (item) messages.push(item);
+      }
+    }
+    var out = { messages: messages };
+    if (writes.length) out.writes = writes;
+    return out;
+  }
+
+  function destroyDanmakuSession(payload) {
+    delete danmakuSessions[payload.connectionId];
   }
 
   globalThis.LiveParsePlugin = {
@@ -594,6 +741,11 @@
     getLiveState: getLiveState,
     getPlayback: getPlayback,
     resolveShare: resolveShare,
-    getDanmaku: getDanmaku
+    getDanmaku: getDanmaku,
+    createDanmakuSession: createDanmakuSession,
+    onDanmakuOpen: onDanmakuOpen,
+    onDanmakuTick: onDanmakuTick,
+    onDanmakuFrame: onDanmakuFrame,
+    destroyDanmakuSession: destroyDanmakuSession
   };
 })();

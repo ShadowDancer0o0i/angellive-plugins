@@ -24,6 +24,6 @@ HLS 多清晰度播放（取流时逐档校验，只给能播的档位）、stri
 弹幕不支持。私密/群秀房间可能无公开画面，取流会提示。
 
 ## Stripchat亚洲直播
-- `dist/stripchat-asia-1.0.0.zip` — 插件包，sha256 `23bc003d713caade9e62465ffb9f48c4cc8e6b0a2ac03462c9e170b71d9d70bb`
+- `dist/stripchat-asia-1.0.1.zip` — 插件包，sha256 `49ae143ad5b904f7854168c21f22d74a5143179c80e761fea0898e2918c86057`（1.0.1 接入聊天弹幕）
 - `plugins/stripchat-asia/` — 源码（由爱躯壳 Stripchat亚洲直播 v1.0.1 移植）
-- 索引 zip 地址指向仓库根目录 `stripchat-asia-1.0.0.zip`，需手动上传到仓库根目录。
+- 索引 zip 地址指向仓库根目录 `stripchat-asia-1.0.1.zip`，需手动上传到仓库根目录（保留 .zip 后缀）。

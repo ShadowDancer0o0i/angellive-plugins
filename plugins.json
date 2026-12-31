@@ -1,6 +1,6 @@
 {
   "apiVersion": 1,
-  "generatedAt": "2026-12-31T17:30:00Z",
+  "generatedAt": "2026-12-31T17:39:09Z",
   "sourceName": "Stripchat 自建直播源",
   "plugins": [
     {
@@ -33,18 +33,19 @@
     },
     {
       "pluginId": "stripchat-asia",
-      "version": "1.0.0",
-      "sha256": "23bc003d713caade9e62465ffb9f48c4cc8e6b0a2ac03462c9e170b71d9d70bb",
+      "version": "1.0.1",
+      "sha256": "49ae143ad5b904f7854168c21f22d74a5143179c80e761fea0898e2918c86057",
       "zipURLs": [
-        "https://cdn.jsdelivr.net/gh/ShadowDancer0o0i/angellive-plugins@main/stripchat-asia-1.0.0",
-        "https://raw.githubusercontent.com/ShadowDancer0o0i/angellive-plugins/main/stripchat-asia-1.0.0",
-        "https://ghfast.top/https://raw.githubusercontent.com/ShadowDancer0o0i/angellive-plugins/main/stripchat-asia-1.0.0"
+        "https://cdn.jsdelivr.net/gh/ShadowDancer0o0i/angellive-plugins@main/stripchat-asia-1.0.1.zip",
+        "https://raw.githubusercontent.com/ShadowDancer0o0i/angellive-plugins/main/stripchat-asia-1.0.1.zip",
+        "https://ghfast.top/https://raw.githubusercontent.com/ShadowDancer0o0i/angellive-plugins/main/stripchat-asia-1.0.1.zip"
       ],
       "platform": "stripchat-asia",
       "platformName": "Stripchat亚洲直播",
-      "platformDescription": "Stripchat 亚洲直播（由爱躯壳 Stripchat亚洲直播 v1.0.1 移植；亚洲/中文/日文/韩文分类、房间列表、搜索、详情、HLS 多清晰度播放）",
+      "platformDescription": "Stripchat 亚洲直播（由爱躯壳 Stripchat亚洲直播 v1.0.1 移植；亚洲/中文/日文/韩文分类、房间列表、搜索、详情、HLS 多清晰度播放、聊天弹幕）",
       "changelog": [
-        "1.0.0：移植版：亚洲直播/中文/日文/韩文分类、房间列表分页、用户名搜索、详情与直播状态、HLS 多清晰度取流、分享链接解析；弹幕不支持"
+        "1.0.1：接入弹幕（Stripchat 聊天转弹幕，含打赏提示）",
+        "1.0.0：移植版：亚洲直播/中文/日文/韩文分类（亚洲女直播过滤）、房间列表分页、用户名搜索、详情与直播状态、HLS 多清晰度取流、分享链接解析；弹幕不支持"
       ],
       "auth": {
         "required": false
@@ -55,6 +56,10 @@
           "auth": "none"
         },
         "search": {
+          "status": "available",
+          "auth": "none"
+        },
+        "danmaku": {
           "status": "available",
           "auth": "none"
         }
