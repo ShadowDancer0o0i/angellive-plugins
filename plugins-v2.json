@@ -1,0 +1,68 @@
+{
+  "apiVersion": 1,
+  "generatedAt": "2026-12-31T17:45:35Z",
+  "sourceName": "Stripchat 自建直播源",
+  "plugins": [
+    {
+      "pluginId": "stripchat",
+      "version": "1.0.0",
+      "sha256": "d7da62537c0053c31cb1d3df6cd6179d11beb69547d619e132b3ce7d8a46a94e",
+      "zipURLs": [
+        "https://cdn.jsdelivr.net/gh/ShadowDancer0o0i/angellive-plugins@8c9bc599a52282f4af0ef7bb9da77f99549c0af4/stripchat-1.0.0.zip",
+        "https://raw.githubusercontent.com/ShadowDancer0o0i/angellive-plugins/8c9bc599a52282f4af0ef7bb9da77f99549c0af4/stripchat-1.0.0.zip"
+      ],
+      "platform": "stripchat",
+      "platformName": "Stripchat直播",
+      "platformDescription": "Stripchat 直播（由爱躯壳 Stripchat直播 v1.0.241 移植；分类、房间列表、搜索、详情、HLS 多清晰度播放）",
+      "changelog": [
+        "1.0.0：移植版：女主播/情侣/男主播/Trans 分类、房间列表分页、用户名搜索、详情与直播状态、HLS 多清晰度取流、分享链接解析；弹幕不支持"
+      ],
+      "auth": {
+        "required": false
+      },
+      "capabilities": {
+        "playback": {
+          "status": "available",
+          "auth": "none"
+        },
+        "search": {
+          "status": "available",
+          "auth": "none"
+        }
+      }
+    },
+    {
+      "pluginId": "stripchat-asia",
+      "version": "1.0.1",
+      "sha256": "49ae143ad5b904f7854168c21f22d74a5143179c80e761fea0898e2918c86057",
+      "zipURLs": [
+        "https://cdn.jsdelivr.net/gh/ShadowDancer0o0i/angellive-plugins@8c9bc599a52282f4af0ef7bb9da77f99549c0af4/stripchat-asia-1.0.1",
+        "https://raw.githubusercontent.com/ShadowDancer0o0i/angellive-plugins/8c9bc599a52282f4af0ef7bb9da77f99549c0af4/stripchat-asia-1.0.1"
+      ],
+      "platform": "stripchat-asia",
+      "platformName": "Stripchat亚洲直播",
+      "platformDescription": "Stripchat 亚洲直播（由爱躯壳 Stripchat亚洲直播 v1.0.1 移植；亚洲/中文/日文/韩文分类、房间列表、搜索、详情、HLS 多清晰度播放、聊天弹幕）",
+      "changelog": [
+        "1.0.1：接入弹幕（Stripchat 聊天转弹幕，含打赏提示）",
+        "1.0.0：移植版：亚洲直播/中文/日文/韩文分类（亚洲女直播过滤）、房间列表分页、用户名搜索、详情与直播状态、HLS 多清晰度取流、分享链接解析；弹幕不支持"
+      ],
+      "auth": {
+        "required": false
+      },
+      "capabilities": {
+        "playback": {
+          "status": "available",
+          "auth": "none"
+        },
+        "search": {
+          "status": "available",
+          "auth": "none"
+        },
+        "danmaku": {
+          "status": "available",
+          "auth": "none"
+        }
+      }
+    }
+  ]
+}
