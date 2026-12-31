@@ -1,0 +1,49 @@
+{
+  "pluginId": "stripchat",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "liveTypes": [
+    "stripchat"
+  ],
+  "entry": "index.js",
+  "preloadScripts": [],
+  "displayName": "Stripchat直播",
+  "platformDescription": "Stripchat 直播（由爱躯壳 Stripchat直播 v1.0.241 插件移植；分类、房间列表、搜索、详情、HLS 多清晰度播放）",
+  "changelog": [
+    "1.0.0：由爱躯壳 .idjplugin 移植到 AngelLive 插件协议：女主播/情侣/男主播/Trans 分类、房间列表分页、用户名搜索、房间详情与直播状态、HLS 多清晰度取流（mouflon pkey 校验）、分享链接解析；弹幕不支持"
+  ],
+  "auth": {
+    "required": false
+  },
+  "hostBehavior": {
+    "favoriteIdentityKey": "roomId",
+    "preserveFavoriteRoomInfoOnRefresh": true,
+    "liveStateFailureFallback": "unknow",
+    "supportsLiveEndPolling": true,
+    "playableLiveStates": [
+      "live"
+    ],
+    "externalRoomURLTemplate": "https://stripchat.com/{roomId}",
+    "themeColor": "#E91E63"
+  },
+  "shareResolve": {
+    "hosts": [
+      "stripchat.com",
+      "www.stripchat.com"
+    ],
+    "keywords": [
+      "Stripchat",
+      "stripchat"
+    ]
+  },
+  "capabilities": {
+    "categories": "available",
+    "rooms": "available",
+    "playback": "available",
+    "search": "available",
+    "roomDetail": "available",
+    "liveState": "available",
+    "shareResolve": "available",
+    "danmaku": "unavailable"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "apiVersion": 1,
+  "generatedAt": "2026-12-31T14:10:00Z",
+  "sourceName": "Stripchat 自建直播源",
+  "plugins": [
+    {
+      "pluginId": "stripchat",
+      "version": "1.0.0",
+      "sha256": "d7da62537c0053c31cb1d3df6cd6179d11beb69547d619e132b3ce7d8a46a94e",
+      "zipURLs": [
+        "https://raw.githubusercontent.com/ShadowDancer0o0i/angellive-plugins/main/dist/stripchat-1.0.0.zip"
+      ],
+      "platform": "stripchat",
+      "platformName": "Stripchat直播",
+      "platformDescription": "Stripchat 直播（由爱躯壳 Stripchat直播 v1.0.241 移植；分类、房间列表、搜索、详情、HLS 多清晰度播放）",
+      "changelog": [
+        "1.0.0：移植版：女主播/情侣/男主播/Trans 分类、房间列表分页、用户名搜索、详情与直播状态、HLS 多清晰度取流、分享链接解析；弹幕不支持"
+      ],
+      "auth": {
+        "required": false
+      },
+      "capabilities": {
+        "playback": {
+          "status": "available",
+          "auth": "none"
+        },
+        "search": {
+          "status": "available",
+          "auth": "none"
+        }
+      }
+    }
+  ]
+}
