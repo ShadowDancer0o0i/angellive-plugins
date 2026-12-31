@@ -1,6 +1,6 @@
 {
   "apiVersion": 1,
-  "generatedAt": "2026-12-31T17:11:47Z",
+  "generatedAt": "2026-12-31T17:30:00Z",
   "sourceName": "Stripchat 自建直播源",
   "plugins": [
     {
@@ -36,6 +36,7 @@
       "version": "1.0.0",
       "sha256": "23bc003d713caade9e62465ffb9f48c4cc8e6b0a2ac03462c9e170b71d9d70bb",
       "zipURLs": [
+        "https://cdn.jsdelivr.net/gh/ShadowDancer0o0i/angellive-plugins@main/stripchat-asia-1.0.0",
         "https://raw.githubusercontent.com/ShadowDancer0o0i/angellive-plugins/main/stripchat-asia-1.0.0",
         "https://ghfast.top/https://raw.githubusercontent.com/ShadowDancer0o0i/angellive-plugins/main/stripchat-asia-1.0.0"
       ],
