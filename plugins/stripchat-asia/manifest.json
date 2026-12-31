@@ -1,0 +1,50 @@
+{
+  "pluginId": "stripchat-asia",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "liveTypes": [
+    "stripchat-asia"
+  ],
+  "entry": "index.js",
+  "preloadScripts": [],
+  "displayName": "Stripchat亚洲直播",
+  "platformDescription": "Stripchat 亚洲直播（由爱躯壳 Stripchat亚洲直播 v1.0.1 移植；亚洲/中文/日文/韩文分类、房间列表、搜索、详情、HLS 多清晰度播放）",
+  "changelog": [
+    "1.0.0：移植版：亚洲直播/中文/日文/韩文分类（亚洲女直播过滤）、房间列表分页、用户名搜索、详情与直播状态、HLS 多清晰度取流、分享链接解析；弹幕不支持"
+  ],
+  "auth": {
+    "required": false
+  },
+  "hostBehavior": {
+    "favoriteIdentityKey": "roomId",
+    "preserveFavoriteRoomInfoOnRefresh": true,
+    "liveStateFailureFallback": "unknow",
+    "supportsLiveEndPolling": true,
+    "playableLiveStates": [
+      "live"
+    ],
+    "externalRoomURLTemplate": "https://zh.stripchat.com/{roomId}",
+    "themeColor": "#E91E63"
+  },
+  "shareResolve": {
+    "hosts": [
+      "stripchat.com",
+      "www.stripchat.com",
+      "zh.stripchat.com"
+    ],
+    "keywords": [
+      "Stripchat",
+      "stripchat"
+    ]
+  },
+  "capabilities": {
+    "categories": "available",
+    "rooms": "available",
+    "playback": "available",
+    "search": "available",
+    "roomDetail": "available",
+    "liveState": "available",
+    "shareResolve": "available",
+    "danmaku": "unavailable"
+  }
+}
